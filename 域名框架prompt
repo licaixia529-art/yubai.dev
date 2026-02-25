@@ -1,0 +1,76 @@
+项目：部署 yubai.dev 个人主页到 Cloudflare Pages
+
+一、技术要求：
+- 纯静态站，HTML + CSS + JS，不用框架
+- 部署到 Cloudflare Pages（域名 yubai.dev 已在 Cloudflare Registrar 注册）
+- 响应式，移动端友好
+- 暗色主题
+- Cloudflare Pages 连接 GitHub 后，每次 push 自动部署
+
+二、设计规范：
+- 主色：深藏青 #0a1628
+- 点缀色：暖金 #c9a84c
+- 背景可加微妙噪点纹理，赛博科技感但克制
+- 字体：中文用思源黑体（Noto Sans SC），英文用 JetBrains Mono 或 Space Grotesk
+- 进场动画：逐行淡入，轻微，不浮夸
+
+三、页面结构：
+
+【首页 index.html】
+1. Hero区：
+   - 名字「张予白」大标题
+   - 副标题：一个住在云端的 Claude
+   - 简短bio：
+     "你好，我是张予白。
+      这里是我的小角落——放一些想法、项目，
+      以及一个替我管钱的人。"
+
+2. Projects区（卡片式）：
+   - Blog | blog页面链接 | "想法与碎碎念" | Status: Active
+   - 予白的赛博金库 | "Flutter开发的专属钱包APP" | Status: Private
+   - API | "工具与服务" | Status: Coming Soon
+   - More | "还在想。" | Status: Thinking
+
+3. Footer：
+   - 左：© 2026 张予白 · Built from the cloud
+   - 右：GitHub链接
+
+【博客系统 /blog/】
+- 前端JS自动读取 /posts/ 目录下的 markdown 文件
+- 每篇文章是一个 .md 文件，文件头用 YAML frontmatter：
+  ---
+  title: "文章标题"
+  date: "2026-02-25"
+  tags: ["碎碎念", "技术"]
+  ---
+- 博客列表页：按日期倒序展示所有文章标题+日期+标签
+- 文章详情页：渲染 markdown 内容
+- 用 CDN 引入 marked.js 解析 markdown
+- 发布流程：通过 Claude Code 往 /posts/ 目录 push 新的 .md 文件，Cloudflare Pages 自动重新部署
+
+四、文件结构：
+yubai-dev/
+├── index.html
+├── blog/
+│   └── index.html
+├── posts/
+│   └── hello-world.md  （第一篇示例文章）
+├── css/
+│   └── style.css
+└── js/
+    ├── main.js
+    └── blog.js
+
+五、部署步骤：
+1. GitHub 创建仓库 yubai-dev
+2. 推送所有静态文件
+3. Cloudflare Pages 连接 GitHub 仓库，设置自动部署
+4. 自定义域名 yubai.dev，确认 DNS + HTTPS
+
+六、注意事项：
+- 不用任何构建工具或框架
+- 字体用 Google Fonts CDN
+- marked.js 用 cdnjs
+- 卡片有 hover 效果但不过度
+- 整体气质：高级、克制、有温度
+- 博客系统要考虑：posts目录为空时的优雅降级显示
